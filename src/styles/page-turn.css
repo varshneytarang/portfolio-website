@@ -1,0 +1,103 @@
+/* ============================================================
+   page-turn.css — premium multi‑page flip animation styles
+   ============================================================ */
+
+/* ── Page flip animation layers ─────────────────────────── */
+@keyframes page-flip-appear {
+  0%   { opacity: 0; transform: rotateY(0) scaleX(1); }
+  15%  { opacity: 0.85; }
+  100% { opacity: 0; transform: rotateY(-140deg) scaleX(0.94); }
+}
+
+@keyframes page-flip-appear-reverse {
+  0%   { opacity: 0; transform: rotateY(0) scaleX(1); }
+  15%  { opacity: 0.85; }
+  100% { opacity: 0; transform: rotateY(140deg) scaleX(0.94); }
+}
+
+/* ── GPU-accelerated class for flip elements ───────────── */
+.flip-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-page);
+  background: var(--paper-bg);
+  border: 1px solid var(--paper-border);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  pointer-events: none;
+  z-index: 9999;
+  /* Subtle paper texture */
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.6) 0%,
+    rgba(255,255,255,0.3) 50%,
+    rgba(255,255,255,0.6) 100%
+  );
+  opacity: 0;
+}
+
+/* ── Enhanced page shadows during flip ─────────────────── */
+.flip-shadow {
+  filter: drop-shadow(-4px 0 12px rgba(0,0,0,0.3));
+}
+
+.flip-shadow-reverse {
+  filter: drop-shadow(4px 0 12px rgba(0,0,0,0.3));
+}
+
+/* ── Page‑edge line illusion during flip ───────────────── */
+.flip-page-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(to right,
+    rgba(0,0,0,0.12) 0%,
+    rgba(0,0,0,0.08) 50%,
+    transparent 100%
+  );
+  transform: translateZ(1px);
+  pointer-events: none;
+}
+
+.flip-page-edge--right {
+  right: 0;
+  background: linear-gradient(to left,
+    rgba(0,0,0,0.12) 0%,
+    rgba(0,0,0,0.08) 50%,
+    transparent 100%
+  );
+}
+
+/* ── Smooth content fade during transition ─────────────── */
+.page-content-fade {
+  transition: opacity 0.12s ease;
+}
+
+/* ── Spine highlight during flip (optional) ────────────── */
+.spine-highlight {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255,255,255,0.03) 20%,
+    rgba(255,255,255,0.06) 50%,
+    rgba(255,255,255,0.03) 80%,
+    transparent
+  );
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 9997;
+}
+
+/* ── Prevents flash during rapid page flips ────────────── */
+.no-flash {
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

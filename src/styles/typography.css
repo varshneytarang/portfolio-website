@@ -1,0 +1,128 @@
+/* ============================================================
+   typography.css — base type scale and utility classes
+   ============================================================ */
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink-base);
+}
+
+/* --- Display / headings --- */
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+.font-script  { font-family: var(--font-script); }
+.font-mono    { font-family: var(--font-mono); }
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+h2, .h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Chapter headings arrive like a line being typed into an old field journal. */
+.chapter-title--typewriter {
+  min-height: 1.1em;
+  color: var(--ink-dark);
+  text-shadow: 0.04em 0.05em 0 rgba(112, 78, 47, 0.12);
+}
+
+.chapter-title--typing::after {
+  content: '▍';
+  display: inline-block;
+  margin-left: 0.08em;
+  color: var(--gold-deep);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  line-height: 1;
+  vertical-align: 0.05em;
+  animation: typewriter-caret 0.72s steps(1, end) infinite;
+}
+
+@keyframes typewriter-caret {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-title--typing::after { animation: none; }
+}
+
+h3, .h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+h4, .h4 {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* --- Body copy --- */
+.text-lead {
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.text-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* --- Script accents --- */
+.script-heading {
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.script-note {
+  font-family: var(--font-script);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* --- Colour utilities --- */
+.text-leather { color: var(--text-on-leather); }
+.text-paper   { color: var(--text-on-paper); }
+.text-gold    { color: var(--gold-base); }
+.text-gold-light { color: var(--gold-light); }
+.text-muted   { color: var(--ink-muted); }
+.text-faint   { color: var(--ink-faint); }
+
+/* --- Mono code snippets --- */
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+}
