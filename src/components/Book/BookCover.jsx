@@ -41,17 +41,25 @@ export function BookCover() {
         activeSectionId="cover"
         className="bookmark-rail--cover"
       />
-      {/* Outer leather shell */}
-      <div className="book-shell">
-        {/* Paper grain inner wrap */}
-        <div className="book-paper-wrap">
+
+      <div className="book-shell cover-book-volume">
+        <div className="cover-book-back" aria-hidden="true" />
+        <div className="cover-book-pages" aria-hidden="true">
+          {Array.from({ length: 8 }).map((_, index) => (
+            <span
+              key={index}
+              className="cover-book-page-edge"
+              style={{ '--page-offset': `${index * 1.5}px` }}
+            />
+          ))}
+        </div>
+
+        <div className="book-paper-wrap cover-book-wrap">
           <SpiralBinding count={11} />
 
-          {/* Flippable cover panel */}
           <div
             ref={coverRef}
-            className="book-inner"
-            style={{ perspective: 1200 }}
+            className="book-inner cover-book-front"
           >
             <div className="cover-grid" style={{ position: 'relative', zIndex: 1 }}>
               {/* Left — hero copy */}
@@ -117,13 +125,13 @@ export function BookCover() {
                 <div>
                   <p className="font-script script-heading" style={{ color: '#8e6e4f' }}>A working record of things built and tested.</p>
                   <p style={{ marginTop: '0.75rem', lineHeight: 1.75, color: '#56483a', fontSize: '0.9375rem' }}>
-                    From Linux kernel security to multi-agent AI and applied ML research—each chapter captures the engineering behind the result.
+                    From full-stack products and grounded AI systems to applied computer-vision research—each chapter captures the engineering behind the result.
                   </p>
                 </div>
 
                 {/* Feature pills */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
-                  {['Kernel systems', 'Agentic AI', 'ML research', 'Production web'].map((f) => (
+                  {['Full-stack products', 'Agentic AI', 'ML research', 'Production web'].map((f) => (
                     <div
                       key={f}
                       style={{

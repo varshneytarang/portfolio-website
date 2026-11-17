@@ -1,6 +1,6 @@
 export const RESEARCH_INTERESTS = [
-  'Low-latency systems and concurrent programming', 'Linux kernel engineering and eBPF',
-  'Agentic AI architectures and reliable LLM grounding', 'Computer vision and image forensics',
+  'Low-latency systems and reliable backend architecture', 'Agentic AI architectures and reliable LLM grounding',
+  'Computer vision and image forensics',
   'Structured data extraction from unstructured sources',
 ];
 
@@ -20,6 +20,5 @@ export const PAPERS = [
 ];
 
 export const ONGOING = [
-  // { id: 'kernel-security', title: 'Reliable Linux Security Automation', description: 'Exploring safe, observable kernel-event processing and automatic remediation for configuration drift.', status: 'Active' },
   // { id: 'agent-reliability', title: 'Reliable Multi-Agent AI Systems', description: 'Investigating coordination, tool grounding, fallback behavior, and auditability in agentic workflows.', status: 'Active' },
 ];

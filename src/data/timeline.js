@@ -1,7 +1,7 @@
 /** Education and professional experience, newest first. */
 export const TIMELINE = [
   {
-    id: 'samsung-prism', type: 'work', year: 'Sep 2025 – Present',
+    id: 'samsung-prism', type: 'work', year: 'Sep 2025 – May 2026',
     title: 'Samsung R&D PRISM Intern', org: 'Samsung R&D Institute India, Bangalore', location: 'Remote',
     description: 'Designed a SegFormer-inspired dual-head network for image-defect detection and enhancement. Achieved 96.93% detection accuracy, 0.073s inference, and a 61% relative IoU gain.',
     tags: ['PyTorch', 'Computer Vision', 'SegFormer', 'DIV2K'], color: '#7b8fa6',
@@ -9,7 +9,7 @@ export const TIMELINE = [
   {
     id: 'alumni-portal', type: 'work', year: 'Aug 2025 – Dec 2025',
     title: 'Full-Stack Developer Intern', org: 'IIIT Naya Raipur', location: 'Naya Raipur',
-    description: 'Built and shipped the IIIT-NR Alumni Portal for 1,000+ users. Diagnosed an N+1 query pattern and cut API latency from 420ms to 120ms while maintaining zero post-release security issues.',
+    description: 'Built and shipped the IIIT-NR Alumni Portal to 100+ users. Diagnosed an N+1 query pattern and cut API latency from 420ms to 120ms while maintaining zero post-release security issues.',
     tags: ['React', 'Flask', 'Express', 'PostgreSQL', 'JWT'], color: '#a6765a',
   },
   {

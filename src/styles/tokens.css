@@ -59,6 +59,10 @@
   --radius-card:     1.25rem;
   --radius-pill:     999px;
 
+  /* --- Book dimensions --- */
+  --book-width:      min(94vw, 1100px);
+  --book-height:     min(88dvh, 760px);
+
   /* --- Typography --- */
   --font-display:    'Playfair Display', Georgia, serif;
   --font-body:       'Lora', Georgia, serif;

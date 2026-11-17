@@ -1,16 +1,71 @@
-# React + Vite
+# The Engineer's Journal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive portfolio for Tarang Varshney, designed as a handcrafted
+engineering journal. It presents full-stack products, AI systems, computer
+vision research, competitive programming, and professional experience through
+an animated book interface.
 
-Currently, two official plugins are available:
+## Highlights
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Responsive closed-cover and open-journal layouts
+- Route-based chapters with bookmark navigation
+- Keyboard, touch-swipe, and reduced-motion support
+- GSAP cover opening and layered page-turn transitions
+- Data-driven project, research, skills, timeline, and achievement sections
+- Resume-backed project metrics and technical details
 
-## React Compiler
+## Chapters
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `/` - Journal cover
+- `/about` - Profile and contact links
+- `/timeline` - Education and work experience
+- `/projects` - Full-stack, AI, and web application projects
+- `/research` - Publications and research interests
+- `/cp` - LeetCode and AtCoder profiles
+- `/skills` - Technical skills
+- `/achievements` - Publications and milestones
+- `/contact` - Contact information
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React 19
+- React Router
+- Vite
+- Framer Motion
+- GSAP
+- Lucide React
+- CSS custom properties and responsive CSS
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+The development server starts with Vite. Open the local URL shown in the
+terminal.
+
+## Available scripts
+
+```bash
+npm run dev       # Start the development server
+npm run build     # Create a production build
+npm run preview   # Preview the production build
+npm run lint      # Run ESLint
+```
+
+## Content organization
+
+Portfolio content is stored in `src/data/`:
+
+- `personal.js` - profile, contact details, and headline statistics
+- `projects.js` - project descriptions, stacks, and outcomes
+- `research.js` - publications and research interests
+- `timeline.js` - education and work experience
+- `skills.js` - technical skill groups
+- `achievements.js` - publications and milestones
+- `cp.js` - competitive programming profiles and topics
+
+Visual styles are organized under `src/styles/`, while reusable UI and book
+components live under `src/components/`.
